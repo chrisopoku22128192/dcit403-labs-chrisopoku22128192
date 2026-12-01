@@ -10,7 +10,7 @@ from langgraph.graph import StateGraph, START, END
 load_dotenv()
 MODEL = os.getenv("LLM_MODEL", "groq/openai/gpt-oss-120b")
 HERE = os.path.dirname(os.path.abspath(__file__))
-USE_SKILL = False
+USE_SKILL = True
 WEAK_DRAFT = False
 MAX_REVISIONS = 1
 

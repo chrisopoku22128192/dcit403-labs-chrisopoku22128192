@@ -1,0 +1,28 @@
+COMPLAINT: I was charged twice for my 20GB bundle this month. Please refund me.
+  [classify] {'category': 'billing'}
+  [sentiment] {'sentiment': 'negative'}
+  [billing] {'team': 'Billing', 'ticket': 'NL-2026-8498', 'next_steps': 'The Billing team will check the charges and correct any error within 48 hours.'}
+  [draft] Dear customer, we understand you were charged twice for your 20GB bundle this month. We apologize for the inconvenience. Your ticket number is NL-2026-8498. The Billing team will check the charges and correct any error within 48 hours, and any confirmed duplicate charge will be refunded in accordance with our policy. Thank you for your patience. NetLink Ghana Customer Care
+  [check] PASS
+  FINAL: PASS after 0 revision(s)
+
+COMPLAINT: My internet has been off since Monday in East Legon. I work from home!
+  [sentiment] {'sentiment': 'negative'}
+  [classify] {'category': 'network'}
+  [network] {'team': 'Network', 'ticket': 'NL-2026-2121', 'next_steps': "A Network engineer will check the line in the customer's area within 24 hours."}
+  [draft] Dear customer, we understand that your internet has been off since Monday in East Legon. We are sorry for the inconvenience this has caused. Your ticket number is NL-2026-2121. A Network engineer will check the line in the customer's area within 24 hours. Thank you for your patience.  
+
+NetLink Ghana Customer Care
+  [check] PASS
+  FINAL: PASS after 0 revision(s)
+
+COMPLAINT: I forgot my password and can't log in to the NetLink app.
+  [sentiment] {'sentiment': 'neutral'}
+  [classify] {'category': 'account'}
+  [account] {'team': 'Account', 'ticket': 'NL-2026-8275', 'next_steps': "The Account team will verify the customer's identity and fix the account within 24 hours."}
+  [draft] Dear customer, we understand you are unable to log in to the NetLink app because you have forgotten your password. We’re sorry for the inconvenience this has caused. Your ticket number is NL-2026-8275. The Account team will verify your identity and fix the account within 24 hours. Thank you for your patience.  
+
+NetLink Ghana Customer Care
+  [check] PASS
+  FINAL: PASS after 0 revision(s)
+
