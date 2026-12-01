@@ -1,4 +1,5 @@
 import os
+import sys
 import random
 from datetime import date
 from typing import TypedDict
@@ -8,6 +9,10 @@ from langgraph.graph import StateGraph, START, END
 
 load_dotenv()
 MODEL = os.getenv("LLM_MODEL", "groq/openai/gpt-oss-120b")
+HERE = os.path.dirname(os.path.abspath(__file__))
+USE_SKILL = False
+WEAK_DRAFT = False
+MAX_REVISIONS = 1
 
 
 class State(TypedDict, total=False):
@@ -22,11 +27,14 @@ class State(TypedDict, total=False):
     revisions: int
 
 
+DASHES = dict.fromkeys(map(ord, "\u2010\u2011\u2012\u2013\u2014\u2015\u2212"), "-")
+
+
 def llm(system: str, user: str) -> str:
     r = completion(model=MODEL, temperature=0, messages=[
         {"role": "system", "content": system},
         {"role": "user", "content": user}])
-    return (r.choices[0].message.content or "").strip()
+    return (r.choices[0].message.content or "").strip().translate(DASHES)
 
 
 def pick(text: str, labels: list[str], default: str) -> str:
@@ -81,10 +89,60 @@ def other(state: State) -> State:
             "next_steps": "Customer Care will review the message and respond within 2 working days."}
 
 
+def read(path: str) -> str:
+    full = os.path.join(HERE, path)
+    if not os.path.exists(full):
+        return ""
+    with open(full) as f:
+        return f.read()
+
+
+def draft(state: State) -> State:
+    if WEAK_DRAFT:
+        system = "Write a one-sentence reply. Do not apologise and do not mention any ticket number."
+    else:
+        system = "You write replies to NetLink Ghana customer complaints. Use the case details given."
+        if USE_SKILL:
+            system += ("\n\nFollow this skill exactly:\n" + read("skills/complaint-reply/SKILL.md")
+                       + "\n\nCompensation policy:\n" + read("skills/complaint-reply/references/policy.md"))
+    user = (f"Complaint: {state['complaint']}\n"
+            f"Category: {state['category']}\nSentiment: {state['sentiment']}\n"
+            f"Team: {state['team']}\nTicket number: {state['ticket']}\n"
+            f"Next step: {state['next_steps']}")
+    return {"reply": llm(system, user), "revisions": 0}
+
+
+def check(state: State) -> State:
+    if state["ticket"] not in state["reply"]:
+        return {"verdict": f"FAIL: the reply does not include the ticket number {state['ticket']}."}
+    system = ("You check a customer-service reply. It must include (1) an apology or, for praise, a thank-you, "
+              "(2) the ticket number, and (3) a next step with a timeframe. "
+              "Answer PASS, or FAIL followed by a one-line reason.")
+    result = llm(system, f"Ticket: {state['ticket']}\n\nReply:\n{state['reply']}")
+    return {"verdict": "PASS" if result.upper().startswith("PASS") else result}
+
+
+def revise(state: State) -> State:
+    system = ("Revise this NetLink Ghana customer reply to fix the problem named. Keep it polite and short. "
+              "It must include an apology, the ticket number and the next step with its timeframe.")
+    user = (f"Problem: {state['verdict']}\nTicket number: {state['ticket']}\n"
+            f"Next step: {state['next_steps']}\nComplaint: {state['complaint']}\n\nReply:\n{state['reply']}")
+    return {"reply": llm(system, user), "revisions": state.get("revisions", 0) + 1}
+
+
+def after_check(state: State) -> str:
+    if state["verdict"].startswith("PASS"):
+        return "done"
+    if state.get("revisions", 0) < MAX_REVISIONS:
+        return "revise"
+    return "done"
+
+
 def build():
     g = StateGraph(State)
     for name, fn in [("classify", classify), ("sentiment", sentiment), ("join", lambda s: {}),
-                     ("billing", billing), ("network", network), ("account", account), ("other", other)]:
+                     ("billing", billing), ("network", network), ("account", account), ("other", other),
+                     ("draft", draft), ("check", check), ("revise", revise)]:
         g.add_node(name, fn)
     g.add_edge(START, "classify")
     g.add_edge(START, "sentiment")
@@ -92,7 +150,10 @@ def build():
     g.add_conditional_edges("join", lambda s: s["category"],
                             {"billing": "billing", "network": "network", "account": "account", "other": "other"})
     for team in ["billing", "network", "account", "other"]:
-        g.add_edge(team, END)
+        g.add_edge(team, "draft")
+    g.add_edge("draft", "check")
+    g.add_conditional_edges("check", after_check, {"revise": "revise", "done": END})
+    g.add_edge("revise", "check")
     return g.compile()
 
 
@@ -103,15 +164,28 @@ SAMPLES = [
 ]
 
 
+def run(complaint: str) -> State:
+    return build().invoke({"complaint": complaint})
+
+
 if __name__ == "__main__":
+    WEAK_DRAFT = "weak" in sys.argv
     app = build()
-    for c in SAMPLES:
-        out = app.invoke({"complaint": c})
-        print(c)
-        print(f"  {out['category']} | {out['sentiment']} -> {out['team']} team, {out['ticket']}")
-        print(f"  next: {out['next_steps']}")
+    samples = SAMPLES[:1] if WEAK_DRAFT else SAMPLES
+    for c in samples:
+        print("COMPLAINT:", c)
+        out = {"complaint": c}
+        for step in app.stream(out, stream_mode="updates"):
+            for node, update in step.items():
+                out.update(update or {})
+                if node == "check":
+                    print(f"  [check] {update['verdict']}")
+                elif node in ("draft", "revise"):
+                    print(f"  [{node}] {update['reply']}")
+                elif update:
+                    print(f"  [{node}] {update}")
+        print(f"  FINAL: {out['verdict']} after {out['revisions']} revision(s)\n")
     mermaid = app.get_graph().draw_mermaid()
-    os.makedirs("evidence", exist_ok=True)
-    with open("evidence/graph.md", "w") as f:
+    os.makedirs(os.path.join(HERE, "evidence"), exist_ok=True)
+    with open(os.path.join(HERE, "evidence", "graph.md"), "w") as f:
         f.write("```mermaid\n" + mermaid + "```\n")
-    print("\n" + mermaid)

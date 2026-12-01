@@ -1,0 +1,14 @@
+COMPLAINT: I was charged twice for my 20GB bundle this month. Please refund me.
+  [classify] {'category': 'billing'}
+  [sentiment] {'sentiment': 'negative'}
+  [billing] {'team': 'Billing', 'ticket': 'NL-2026-4272', 'next_steps': 'The Billing team will check the charges and correct any error within 48 hours.'}
+  [draft] The Billing team will review the duplicate charge on your 20 GB bundle and issue a correction or refund within 48 hours.
+  [check] FAIL: the reply does not include the ticket number NL-2026-4272.
+  [revise] Dear Customer,
+
+We’re sorry for the inconvenience caused. Regarding ticket **NL-2026-4272**, our Billing team will review the duplicate charge on your 20 GB bundle and correct any error within **48 hours**.
+
+Thank you for your patience.
+  [check] PASS
+  FINAL: PASS after 1 revision(s)
+

@@ -13,19 +13,26 @@ graph TD;
 	network(network)
 	account(account)
 	other(other)
+	draft(draft)
+	check(check)
+	revise(revise)
 	__end__([<p>__end__</p>]):::last
 	__start__ --> classify;
 	__start__ --> sentiment;
+	account --> draft;
+	billing --> draft;
+	check -. &nbsp;done&nbsp; .-> __end__;
+	check -.-> revise;
 	classify --> join;
+	draft --> check;
 	join -.-> account;
 	join -.-> billing;
 	join -.-> network;
 	join -.-> other;
+	network --> draft;
+	other --> draft;
+	revise --> check;
 	sentiment --> join;
-	account --> __end__;
-	billing --> __end__;
-	network --> __end__;
-	other --> __end__;
 	classDef default fill:#f2f0ff,line-height:1.2
 	classDef first fill-opacity:0
 	classDef last fill:#bfb6fc

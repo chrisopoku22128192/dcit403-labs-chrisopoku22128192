@@ -1,0 +1,159 @@
+COMPLAINT: I was charged twice for my 20GB bundle this month. Please refund me.
+  [classify] {'category': 'billing'}
+  [sentiment] {'sentiment': 'negative'}
+  [billing] {'team': 'Billing', 'ticket': 'NL-2026-8269', 'next_steps': 'The Billing team will check the charges and correct any error within 48 hours.'}
+  [draft] Subject: Re: Duplicate Charge for Your 20 GB Bundle – Ticket NL‑2026‑8269  
+
+Dear [Customer Name],
+
+Thank you for bringing this to our attention. I’m sorry to hear that you were charged twice for your 20 GB data bundle – that is certainly not the experience we want for our customers.
+
+Our Billing team has been assigned to investigate the duplicate charge. We will verify the transaction details and correct any error that has occurred. You can expect a resolution and, if applicable, a refund to be processed within the next 48 hours.
+
+If you have any supporting screenshots or additional information (e.g., the dates of the two charges or the reference numbers shown on your statement), please feel free to reply to this email. That will help us expedite the review.
+
+We appreciate your patience while we sort this out. Should you have any other questions in the meantime, please let us know.
+
+Kind regards,
+
+The Billing Team  
+NetLink Ghana  
+Ticket #: NL‑2026‑8269  
+support@netlinkgh.com | +233 30 123 4567
+  [check] FAIL: the reply does not include the ticket number NL-2026-8269.
+  [revise] Subject: Re: Duplicate Charge – Ticket NL‑2026‑8269  
+
+Dear [Customer Name],
+
+We’re sorry for the duplicate charge on your 20 GB bundle.  
+
+Our Billing team will review the charges and correct any error within **48 hours**.  
+
+Ticket number: **NL‑2026‑8269**. We will update you as soon as the refund is processed.
+
+Thank you for your patience.
+
+Kind regards,  
+NetLink Ghana Support Team  
+support@netlinkgh.com | +233 30 123 4567
+  [check] FAIL: the reply does not include the ticket number NL-2026-8269.
+  FINAL: FAIL: the reply does not include the ticket number NL-2026-8269. after 1 revision(s)
+
+COMPLAINT: My internet has been off since Monday in East Legon. I work from home!
+  [sentiment] {'sentiment': 'negative'}
+  [classify] {'category': 'network'}
+  [network] {'team': 'Network', 'ticket': 'NL-2026-7532', 'next_steps': "A Network engineer will check the line in the customer's area within 24 hours."}
+  [draft] **Subject:** Update on Your Internet Outage – Ticket NL‑2026‑7532  
+
+Dear [Customer Name],
+
+Thank you for reaching out to NetLink Ghana and letting us know about the internet outage you’ve been experiencing in East Legon since Monday. We understand how critical a reliable connection is, especially when you’re working from home, and we sincerely apologize for the inconvenience this has caused.
+
+**What’s happening next**
+
+A member of our Network Engineering team has been assigned to investigate the issue. They will be on‑site to check the line in your area within the next 24 hours. Our goal is to identify the root cause and restore service as quickly as possible.
+
+**What you can expect**
+
+- **Within 24 hours:** A network engineer will visit the vicinity of your premises, run diagnostics, and begin any necessary repairs.  
+- **After the inspection:** We will update you on the findings and provide an estimated time for full restoration.  
+
+**In the meantime**
+
+If you notice any changes (e.g., intermittent connectivity, lights on your modem/router flashing differently, or a complete loss of power to the equipment), please let us know right away. This information can help us pinpoint the problem faster.
+
+**Contact us**
+
+Should you have any questions or need further assistance before the engineer’s visit, feel free to reply to this email or call our 24‑hour support line at **+233 30 123 4567**. Please reference your ticket number **NL‑2026‑7532** in all communications so we can serve you more efficiently.
+
+Thank you for your patience and understanding. We are committed to getting you back online as swiftly as possible.
+
+Kind regards,
+
+**Samuel Mensah**  
+Customer Support – Network Team  
+NetLink Ghana  
+support@netlinkgh.com | +233 30 123 4567  
+
+---  
+
+*This message is regarding ticket NL‑2026‑7532. Please keep this reference for any future correspondence.*
+  [check] FAIL: the reply does not include the ticket number NL-2026-7532.
+  [revise] **Subject:** Update on Your Outage – Ticket NL‑2026‑7532  
+
+Dear [Customer Name],
+
+We’re sorry for the internet outage in East Legon since Monday.  
+
+**Next step:** A network engineer will inspect the line in your area within the next 24 hours.  
+
+Please keep ticket NL‑2026‑7532 handy for any further contact.  
+
+Thank you for your patience.
+
+Kind regards,  
+Samuel Mensah  
+Customer Support – NetLink Ghana  
+support@netlinkgh.com | +233 30 123 4567
+  [check] FAIL: the reply does not include the ticket number NL-2026-7532.
+  FINAL: FAIL: the reply does not include the ticket number NL-2026-7532. after 1 revision(s)
+
+COMPLAINT: I forgot my password and can't log in to the NetLink app.
+  [sentiment] {'sentiment': 'neutral'}
+  [classify] {'category': 'account'}
+  [account] {'team': 'Account', 'ticket': 'NL-2026-9454', 'next_steps': "The Account team will verify the customer's identity and fix the account within 24 hours."}
+  [draft] Subject: Re: NL‑2026‑9454 – Password Reset Assistance  
+
+Dear [Customer Name],
+
+Thank you for reaching out to NetLink Ghana. I’m sorry you’re having trouble logging into the NetLink app.
+
+**What’s happening next**  
+Our Account team will verify your identity and reset your password. We aim to have your account fully restored within the next 24 hours.
+
+**To help us verify your account quickly, could you please reply with the following details?**  
+
+1. Full name as it appears on your NetLink account  
+2. Registered email address  
+3. Mobile phone number linked to the account  
+4. The last transaction (date/amount) you made using the app (or any other recent activity you recall)
+
+Once we receive this information, we’ll proceed with the verification and send you a secure password‑reset link.
+
+If you prefer, you can also verify your identity through the “Forgot Password” flow in the app, which will prompt you for a one‑time code sent to your registered phone number or email.
+
+We appreciate your patience and will keep you updated on the progress. If you have any other questions in the meantime, please let us know.
+
+Kind regards,
+
+[Your Name]  
+Account Support Team – NetLink Ghana  
+Ticket #: NL‑2026‑9454  
+Phone: +233 XXX XXXXXX | Email: support@netlinkgh.com  
+
+*We’re here to help – your satisfaction is our priority.*
+  [check] FAIL: the reply does not include the ticket number NL-2026-9454.
+  [revise] **Subject:** Re: NL‑2026‑9454 – Password Reset  
+
+Dear [Customer Name],
+
+I’m sorry you’re unable to log in to the NetLink app.  
+
+**Next step (within 24 hours):** Our Account team will verify your identity and reset your password. Please reply with:
+
+1. Full name on the account  
+2. Registered email address  
+3. Mobile number linked to the account  
+
+Once we have this information, we’ll complete the verification and send you a secure password‑reset link.
+
+Thank you for your patience.
+
+Kind regards,  
+[Your Name]  
+Account Support – NetLink Ghana  
+Ticket #: NL‑2026‑9454  
+support@netlinkgh.com | +233 XXX XXXXXX
+  [check] FAIL: the reply does not include the ticket number NL-2026-9454.
+  FINAL: FAIL: the reply does not include the ticket number NL-2026-9454. after 1 revision(s)
+
