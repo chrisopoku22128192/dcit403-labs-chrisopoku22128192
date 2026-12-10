@@ -26,4 +26,16 @@ def load_chunks(size=500, overlap=100):
 
 
 if __name__ == "__main__":
-    load_chunks()
+    import chromadb
+    size = int(sys.argv[1]) if len(sys.argv) > 1 else 500
+    chunks = load_chunks(size, overlap=size // 5)
+    client = chromadb.PersistentClient(path=str(HERE / "db"))
+    if "clinic" in [c.name if hasattr(c, "name") else c for c in client.list_collections()]:
+        client.delete_collection("clinic")
+    col = client.get_or_create_collection("clinic")
+    col.upsert(
+        ids=[f"{c['source']}-{i}" for i, c in enumerate(chunks)],
+        documents=[c["text"] for c in chunks],
+        metadatas=[{"source": c["source"]} for c in chunks],
+    )
+    print(col.count(), "chunks stored")
