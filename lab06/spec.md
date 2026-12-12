@@ -73,3 +73,37 @@ That's 4 levels and 15 goals. Why is G33 needed? Because the agent's actuators c
 - **Unclear wording:** for example, "my chest feels tight". Treated as a red flag. A false alarm costs a phone call; a missed emergency costs a life.
 - **Symptom in Twi or Pidgin:** the red-flag list must include local terms, or step 4 misses it.
 - **Symptoms of another person:** for example, "my father is collapsing". The same flow applies; the message is about him.
+- 
+## Interface
+
+### Percepts
+| Percept | Source | Information carried | Becomes |
+|---|---|---|---|
+| Patient message | Chat channel | Text, chat id, phone number | Incoming message event |
+| Patient record | Patient register | Patient id, name | `find_patient` result |
+| Free slots | Doctor schedule | Slot id, date, time, doctor | `check_availability` result |
+| Red flags | Red-flag list in code | Emergency terms matched | `check_red_flags` result |
+| Booking result | Bookings store | Booking reference or failure | `book_slot` / `reschedule_booking` / `cancel_booking` result |
+| Reminder time | Scheduler | Bookings due tomorrow | Daily timer event |
+
+### Actions
+| Action | Python signature | Side effects | Human approval? |
+|---|---|---|---|
+| Send message | `send_message(chat_id: str, text: str) -> dict` | Patient receives a message | No |
+| Book slot | `book_slot(patient_id: str, slot_id: str) -> dict` | Writes a booking; slot no longer free | No: the patient picks the slot |
+| Reschedule | `reschedule_booking(booking_ref: str, new_slot_id: str) -> dict` | Frees the old slot, takes the new one | Patient confirms in chat |
+| Cancel | `cancel_booking(booking_ref: str) -> dict` | Booking cancelled; slot freed | Patient confirms in chat |
+| Alert staff | `notify_staff(chat_id: str, reason: str) -> dict` | Nurse on duty is alerted | No: must be immediate |
+
+### Data
+| Store | Read by | Written by | Personal data? |
+|---|---|---|---|
+| Patient register | `find_patient` | Registration sub-scenario | Yes: name, phone, date of birth |
+| Doctor schedule | `check_availability` | `book_slot`, `reschedule_booking`, `cancel_booking` | No |
+| Bookings | `reschedule_booking`, `cancel_booking`, scheduler | `book_slot`, `reschedule_booking`, `cancel_booking` | Yes: links a patient to a doctor and time |
+| Red-flag list | `check_red_flags` | Clinic staff only | No |
+| Staff alerts | Nurse on duty | `notify_staff` | Yes: health information (special personal data, Act 843 s.37) |
+
+## Gaps found while writing the stubs
+1. **No patient id in an emergency.** Scenario 2 never runs "Patient is identified", so `notify_staff(patient_ref, …)` had nothing to send. Changed `notify_staff` and `send_message` to take the chat id, which exists from the first message.
+2. **Red-flag list is English only.** `check_red_flags` matches exact phrases, so a symptom described in Twi or Pidgin would be missed. The list must be extended with local terms and reviewed by clinic staff before use.grep -c "^### " spec.md
