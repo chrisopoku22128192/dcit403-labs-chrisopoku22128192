@@ -1,0 +1,17 @@
+Refused: 'diagnosis' may not be stored. Allowed: language
+Refused: 'nhis_number' may not be stored. Allowed: language
+
+memory.json: {
+  "kofi": {
+    "language": "Twi"
+  },
+  "ama": {
+    "language": "English"
+  }
+}
+
+[kofi] loaded preferences: {'language': 'Twi'}
+A: Child welfare clinic no yɛ da **Wednesdays**, fi anɔpa **8:00 am** kɔsi **12:00 pm**. [opening_hours.md]
+
+[ama] loaded preferences: {'language': 'English'}
+A: The child welfare clinic (weighing and immunisation) is held on **Wednesdays from 8:00 am to 12:00 noon**. [opening_hours.md]
