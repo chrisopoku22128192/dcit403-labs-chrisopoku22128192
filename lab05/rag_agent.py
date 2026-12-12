@@ -1,9 +1,10 @@
 import os
 import sys
+import time
 from pathlib import Path
 import chromadb
 from dotenv import load_dotenv
-from litellm import completion
+from litellm import completion, RateLimitError
 
 load_dotenv()
 MODEL = os.getenv("LLM_MODEL", "groq/openai/gpt-oss-120b")
@@ -24,10 +25,21 @@ def retrieve(question, k=3):
             for text, meta, dist in zip(res["documents"][0], res["metadatas"][0], res["distances"][0])]
 
 
-def llm(system, user):
-    resp = completion(model=MODEL, temperature=0,
-                      messages=[{"role": "system", "content": system}, {"role": "user", "content": user}])
-    return resp.choices[0].message.content.strip()
+def llm(system, user, tries=4):
+    for attempt in range(tries):
+        try:
+            resp = completion(model=MODEL, temperature=0,
+                              messages=[{"role": "system", "content": system}, {"role": "user", "content": user}])
+            return resp.choices[0].message.content.strip()
+        except RateLimitError:
+            wait = 15 * (attempt + 1)
+            print(f"   (rate limited, waiting {wait}s)", file=sys.stderr)
+            time.sleep(wait)
+    raise RuntimeError("Still rate limited after retries.")
+
+
+def normalise_citations(text):
+    return text.replace("【", "[").replace("】", "]")
 
 
 class ClinicAssistant:
@@ -43,7 +55,8 @@ class ClinicAssistant:
             if self.history else question
         hits = retrieve(standalone, self.k)
         context = "\n\n".join(f"[{hit['source']}]\n{hit['text']}" for hit in hits)
-        answer = llm(ANSWER_RULES, f"Context:\n{context}\n\nHistory:\n{self.transcript()}\n\nQuestion: {standalone}")
+        answer = normalise_citations(
+            llm(ANSWER_RULES, f"Context:\n{context}\n\nHistory:\n{self.transcript()}\n\nQuestion: {standalone}"))
         self.history += [{"role": "user", "content": question}, {"role": "assistant", "content": answer}]
         return {"standalone": standalone, "sources": [hit["source"] for hit in hits], "answer": answer}
 
