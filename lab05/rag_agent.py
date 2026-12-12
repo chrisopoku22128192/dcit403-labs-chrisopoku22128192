@@ -31,7 +31,7 @@ def llm(system, user):
 
 
 class ClinicAssistant:
-    def __init__(self, k=3):
+    def __init__(self, k=5):
         self.k = k
         self.history = []
 
