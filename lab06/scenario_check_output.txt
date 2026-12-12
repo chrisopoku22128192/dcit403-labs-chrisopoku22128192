@@ -1,0 +1,21 @@
+Scenario 1: Normal booking
+
+ 1. Percept  Booking request received: "I'd like to see a doctor on Thursday morning."
+ 2. Other    Red-flag check: none found
+ 3. Goal     Patient is identified (G11)
+ 4. Action   find_patient('024 000 0000')
+ 5. Percept  Patient record: P-0142, Ama Mensah
+ 6. Goal     Suitable slot is found (G12)
+ 7. Action   check_availability('2026-12-17', 'morning')
+ 8. Percept  Free slots: 09:30 (Dr Owusu), 10:15 (Dr Owusu), 11:00 (Dr Boateng)
+ 9. Action   send_message: Free slots on Thursday: 09:30, 10:15, 11:00. Which suits you?
+10. Percept  Patient chooses 09:30
+11. Action   book_slot('P-0142', 'S-0931')
+12. Percept  Booking reference: BK-2026-0457
+13. Goal     Patient knows the booking details (G13)
+14. Action   send_message: Booked: Thursday 2026-12-17 at 09:30 with Dr Owusu. Reference BK-2026-0457.
+
+Scenario 1 completed in 14 steps.
+
+Red-flag check on the Scenario 2 trigger:
+['chest pain']
