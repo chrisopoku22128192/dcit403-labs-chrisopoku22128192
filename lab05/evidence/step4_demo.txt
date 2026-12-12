@@ -1,0 +1,14 @@
+Q: What time does the lab open on Saturday?
+   retrieved: opening_hours.md, opening_hours.md, lab_test_preparation.md
+A: The laboratory opens at 8:00 am on Saturday. [opening_hours.md]
+
+Q: What about Sunday?
+   rewritten: What time does the lab open on Sunday?
+   retrieved: opening_hours.md, opening_hours.md, lab_test_preparation.md
+A: The laboratory is closed on Sunday. [opening_hours.md]
+
+Q: Can I bring my dog to the clinic?
+   rewritten: Is it allowed to bring my dog to the clinic?
+   retrieved: appointments_and_visits.md, appointments_and_visits.md, services.md
+A: I don't have that information. Please call the clinic.
+
