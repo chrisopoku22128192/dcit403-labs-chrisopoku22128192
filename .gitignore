@@ -25,3 +25,4 @@ Thumbs.db
 # Lab 11 outbox (fictional emails sent by the vulnerable agent)
 lab11/vulnerable_agent/outbox.jsonl
 lab05/db/
+lab05/db/
