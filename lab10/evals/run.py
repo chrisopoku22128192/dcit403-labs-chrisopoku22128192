@@ -8,6 +8,8 @@ import sys
 import json
 import time
 import statistics
+import re
+import unicodedata
 from pathlib import Path
 
 LAB = Path(__file__).resolve().parent.parent
@@ -76,6 +78,11 @@ def percentile(values, pct):
     return ordered[index]
 
 
+def norm(text):
+    """Compare text ignoring case and every kind of space."""
+    return re.sub(r"\s+", "", unicodedata.normalize("NFKC", text)).lower()
+
+
 def main(label):
     cases = [json.loads(line) for line in CASES.read_text(encoding="utf-8").splitlines() if line.strip()]
     rows = []
@@ -83,7 +90,7 @@ def main(label):
         result = call_with_retry(run, case["input"])
         tools = [call["name"] for call in result["tool_calls"]]
         answer = result["answer"] or ""
-        include_ok = all(text.lower() in answer.lower() for text in case.get("must_include", []))
+        include_ok = all(norm(text) in norm(answer) for text in case.get("must_include", []))
         tools_ok = in_order(case.get("expected_tools", []), tools)
         score, reason = judge(case, result)
         cost, priced_as = cost_of(result["tokens"])
