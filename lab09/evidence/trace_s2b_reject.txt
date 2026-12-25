@@ -1,0 +1,11 @@
+=== Case s2b: reject | order KM1005, reason 'changed mind' | today 2026-11-22 ===
+find_order: KM1005 Kente cloth (12 yards), ordered 2026-11-19
+check_policy: 3 days old, not refunded: allowed
+compute_amount: GHS 1800.00 (item only, reason: changed mind)
+approval: GHS 1800.00 is above GHS 300; pausing for a manager
+PAUSED, waiting for a manager: {'order_id': 'KM1005', 'amount': 1800.0, 'reason': 'changed mind', 'question': 'Approve this refund? (approve/reject)'}
+(manager answers 'reject')
+approval: GHS 1800.00 is above GHS 300; pausing for a manager
+approval: manager decided 'reject'
+OUTCOME: rejected
+REPLY TO CUSTOMER: After review, a manager did not approve the GHS 1800.00 refund for order KM1005. Please contact us if you would like to discuss it.
