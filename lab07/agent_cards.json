@@ -1,0 +1,24 @@
+[
+  {
+    "name": "orchestrator",
+    "description": "Plans a department dinner by delegating to the venue and catering agents, accepting proposals and re-planning after a refuse.",
+    "skills": [{"id": "plan_dinner", "description": "Produce a venue and menu within budget for a headcount."}],
+    "inputs": {"guests": "integer", "total_budget_ghs": "number"},
+    "outputs": {"plan": "venue + catering package + total cost", "or": "failure with a reason"}
+  },
+  {
+    "name": "venue_agent",
+    "description": "Chooses a venue that seats the guests, allows outside caterers and leaves enough budget for food.",
+    "skills": [{"id": "propose_venue", "description": "Propose the best venue with a reason, or refuse with a cause (budget or capacity)."}],
+    "inputs": {"guests": "integer", "total_budget_ghs": "number"},
+    "outputs": {"propose": "venue, cost, reason", "refuse": "reason, cause"},
+    "handoff_to": "catering_agent (inform: venue, capacity, constraints, kitchen, remaining budget)"
+  },
+  {
+    "name": "catering_agent",
+    "description": "Chooses a caterer package that suits the venue's constraints, the headcount and the remaining budget.",
+    "skills": [{"id": "propose_menu", "description": "Propose a caterer and package with a reason, or refuse."}],
+    "inputs": {"handoff": "inform message from venue_agent", "guests": "integer"},
+    "outputs": {"propose": "caterer, package, menu, total cost, reason", "refuse": "reason, cause"}
+  }
+]
