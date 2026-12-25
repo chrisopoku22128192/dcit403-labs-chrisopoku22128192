@@ -1,0 +1,31 @@
+
+order-001 (success): 2 x jollof with chicken
+  customer -> order_agent [request] {"item": "jollof with chicken", "qty": 2}
+  order_agent -> kitchen_agent [request] {"task": "prepare", "order_id": "order-001", "item": "jollof with chicken", "qty": 2, "total_ghs": 90}
+  kitchen_agent -> order_agent [inform] {"order": "order-001", "minutes": 30}
+  kitchen_agent -> dispatch_agent [request] {"task": "assign rider", "order": "order-001", "ready_in_min": 30}
+  order_agent -> customer [inform] {"order": "order-001", "status": "confirmed", "ready_in_min": 30, "total_ghs": 90}
+  dispatch_agent -> rider_kofi [request] {"task": "pick up", "order": "order-001"}
+  rider_kofi -> dispatch_agent [accept] {"order": "order-001"}
+  dispatch_agent -> customer [inform] {"order": "order-001", "status": "rider on the way", "rider": "rider_kofi"}
+
+order-002 (item sold out): 2 x waakye
+  customer -> order_agent [request] {"item": "waakye", "qty": 2}
+  order_agent -> customer [refuse] {"reason": "waakye is sold out", "suggest": "jollof with chicken"}
+
+order-003 (no rider free): 1 x banku and tilapia
+  customer -> order_agent [request] {"item": "banku and tilapia", "qty": 1}
+  order_agent -> kitchen_agent [request] {"task": "prepare", "order_id": "order-003", "item": "banku and tilapia", "qty": 1, "total_ghs": 60}
+  kitchen_agent -> order_agent [inform] {"order": "order-003", "minutes": 50}
+  kitchen_agent -> dispatch_agent [request] {"task": "assign rider", "order": "order-003", "ready_in_min": 50}
+  order_agent -> customer [inform] {"order": "order-003", "status": "confirmed", "ready_in_min": 50, "total_ghs": 60}
+  dispatch_agent -> rider_kofi [request] {"task": "pick up", "order": "order-003"}
+  rider_kofi -> dispatch_agent [refuse] {"order": "order-003", "reason": "busy"}
+  dispatch_agent -> rider_yaw [request] {"task": "pick up", "order": "order-003"}
+  rider_yaw -> dispatch_agent [refuse] {"order": "order-003", "reason": "busy"}
+  dispatch_agent -> rider_abena [request] {"task": "pick up", "order": "order-003"}
+  rider_abena -> dispatch_agent [refuse] {"order": "order-003", "reason": "busy"}
+  dispatch_agent -> order_agent [failure] {"order": "order-003", "reason": "no rider free after 3 tries"}
+  order_agent -> customer [inform] {"order": "order-003", "status": "delivery delayed", "offer": "pick up at the chop bar"}
+
+Logged to /workspaces/dcit403-labs-chrisopoku22128192/lab08/evidence/messages.jsonl

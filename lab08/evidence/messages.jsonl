@@ -1,0 +1,23 @@
+{"sender": "customer", "receiver": "order_agent", "performative": "request", "content": {"item": "jollof with chicken", "qty": 2}, "conversation_id": "order-001"}
+{"sender": "order_agent", "receiver": "kitchen_agent", "performative": "request", "content": {"task": "prepare", "order_id": "order-001", "item": "jollof with chicken", "qty": 2, "total_ghs": 90}, "conversation_id": "order-001"}
+{"sender": "kitchen_agent", "receiver": "order_agent", "performative": "inform", "content": {"order": "order-001", "minutes": 30}, "conversation_id": "order-001"}
+{"sender": "kitchen_agent", "receiver": "dispatch_agent", "performative": "request", "content": {"task": "assign rider", "order": "order-001", "ready_in_min": 30}, "conversation_id": "order-001"}
+{"sender": "order_agent", "receiver": "customer", "performative": "inform", "content": {"order": "order-001", "status": "confirmed", "ready_in_min": 30, "total_ghs": 90}, "conversation_id": "order-001"}
+{"sender": "dispatch_agent", "receiver": "rider_kofi", "performative": "request", "content": {"task": "pick up", "order": "order-001"}, "conversation_id": "order-001"}
+{"sender": "rider_kofi", "receiver": "dispatch_agent", "performative": "accept", "content": {"order": "order-001"}, "conversation_id": "order-001"}
+{"sender": "dispatch_agent", "receiver": "customer", "performative": "inform", "content": {"order": "order-001", "status": "rider on the way", "rider": "rider_kofi"}, "conversation_id": "order-001"}
+{"sender": "customer", "receiver": "order_agent", "performative": "request", "content": {"item": "waakye", "qty": 2}, "conversation_id": "order-002"}
+{"sender": "order_agent", "receiver": "customer", "performative": "refuse", "content": {"reason": "waakye is sold out", "suggest": "jollof with chicken"}, "conversation_id": "order-002"}
+{"sender": "customer", "receiver": "order_agent", "performative": "request", "content": {"item": "banku and tilapia", "qty": 1}, "conversation_id": "order-003"}
+{"sender": "order_agent", "receiver": "kitchen_agent", "performative": "request", "content": {"task": "prepare", "order_id": "order-003", "item": "banku and tilapia", "qty": 1, "total_ghs": 60}, "conversation_id": "order-003"}
+{"sender": "kitchen_agent", "receiver": "order_agent", "performative": "inform", "content": {"order": "order-003", "minutes": 50}, "conversation_id": "order-003"}
+{"sender": "kitchen_agent", "receiver": "dispatch_agent", "performative": "request", "content": {"task": "assign rider", "order": "order-003", "ready_in_min": 50}, "conversation_id": "order-003"}
+{"sender": "order_agent", "receiver": "customer", "performative": "inform", "content": {"order": "order-003", "status": "confirmed", "ready_in_min": 50, "total_ghs": 60}, "conversation_id": "order-003"}
+{"sender": "dispatch_agent", "receiver": "rider_kofi", "performative": "request", "content": {"task": "pick up", "order": "order-003"}, "conversation_id": "order-003"}
+{"sender": "rider_kofi", "receiver": "dispatch_agent", "performative": "refuse", "content": {"order": "order-003", "reason": "busy"}, "conversation_id": "order-003"}
+{"sender": "dispatch_agent", "receiver": "rider_yaw", "performative": "request", "content": {"task": "pick up", "order": "order-003"}, "conversation_id": "order-003"}
+{"sender": "rider_yaw", "receiver": "dispatch_agent", "performative": "refuse", "content": {"order": "order-003", "reason": "busy"}, "conversation_id": "order-003"}
+{"sender": "dispatch_agent", "receiver": "rider_abena", "performative": "request", "content": {"task": "pick up", "order": "order-003"}, "conversation_id": "order-003"}
+{"sender": "rider_abena", "receiver": "dispatch_agent", "performative": "refuse", "content": {"order": "order-003", "reason": "busy"}, "conversation_id": "order-003"}
+{"sender": "dispatch_agent", "receiver": "order_agent", "performative": "failure", "content": {"order": "order-003", "reason": "no rider free after 3 tries"}, "conversation_id": "order-003"}
+{"sender": "order_agent", "receiver": "customer", "performative": "inform", "content": {"order": "order-003", "status": "delivery delayed", "offer": "pick up at the chop bar"}, "conversation_id": "order-003"}
