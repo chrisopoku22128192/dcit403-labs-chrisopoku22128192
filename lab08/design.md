@@ -46,3 +46,63 @@ flowchart LR
   DA <--> O
   KA -. model call: estimate prep time .-> LLM{{LLM}}
 ```
+
+## Agent descriptors
+
+| Field | Order Agent | Kitchen Agent | Dispatch Agent |
+|---|---|---|---|
+| Description | Takes chat orders, checks menu and stock, confirms to the customer | Plans cooking: estimates time, tickets the kitchen, marks orders ready | Finds a free rider and keeps the customer updated |
+| Goals | Order is accurate; customer knows the order and wait time | Food is ready on time; wait time is realistic | Order is delivered; customer knows where it is |
+| Percepts | Customer message; menu and stock lookups; prep-time inform | Prepare request; kitchen "ready" signal | Rider request; rider accept or refuse; delivery status |
+| Actions | Reserve stock; write order; message customer | Estimate prep time (model); send kitchen ticket; mark ready | Assign rider; message rider; send delivery updates |
+| Data used | Menu (R), Stock (R/W), Orders (R/W) | Menu (R), Orders (R/W) | Riders (R/W), Orders (R/W) |
+| Interactions | Customer; Kitchen Agent | Order Agent; Dispatch Agent; kitchen staff | Kitchen Agent; riders; customer |
+| Cardinality | 1 | 1 | 1 (could run 2 at peak) |
+
+## Diagram (a): successful order
+
+```mermaid
+sequenceDiagram
+  participant C as Customer
+  participant OA as Order Agent
+  participant KA as Kitchen Agent
+  participant DA as Dispatch Agent
+  participant R as Rider
+  C->>OA: request: 2 jollof with chicken
+  Note over OA: check menu, reserve stock
+  OA->>KA: request: prepare order 17
+  KA->>OA: inform: ready in 20 min
+  OA->>C: inform: order 17 confirmed, 20 min
+  KA->>DA: request: rider for order 17
+  DA->>R: request: pick up order 17
+  R->>DA: accept
+  DA->>C: inform: rider on the way
+```
+
+## Diagram (b): failure protocol
+
+```mermaid
+sequenceDiagram
+  participant C as Customer
+  participant OA as Order Agent
+  participant KA as Kitchen Agent
+  participant DA as Dispatch Agent
+  participant R as Riders
+  C->>OA: request: 2 waakye
+  alt item unavailable
+    OA->>C: refuse: waakye sold out, suggest jollof
+  else item available
+    OA->>KA: request: prepare order 18
+    KA->>OA: inform: ready in 15 min
+    OA->>C: inform: order 18 confirmed
+    KA->>DA: request: rider for order 18
+    loop up to 3 riders
+      DA->>R: request: pick up order 18
+      R->>DA: refuse: busy
+    end
+    alt no rider accepted
+      DA->>OA: failure: no rider free
+      OA->>C: inform: delivery delayed, pickup offered
+    end
+  end
+```
