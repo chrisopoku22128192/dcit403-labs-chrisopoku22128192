@@ -1,0 +1,5 @@
+=== Case s1b: out of window | order KM1004, reason 'damaged' | today 2026-11-22 ===
+find_order: KM1004 Kente bag, ordered 2026-11-01
+check_policy: 21 days old, window is 14 (permanent: no retry)
+OUTCOME: denied
+REPLY TO CUSTOMER: Order KM1004 was placed 21 days ago. Refunds are only possible within 14 days, so we cannot refund it.

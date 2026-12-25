@@ -1,0 +1,5 @@
+=== Case s1c: already refunded | order KM1006, reason 'damaged' | today 2026-11-22 ===
+find_order: KM1006 Beaded bracelet set, ordered 2026-11-14
+check_policy: already refunded (permanent: no retry)
+OUTCOME: denied
+REPLY TO CUSTOMER: Order KM1006 has already been refunded, so we cannot refund it again.
