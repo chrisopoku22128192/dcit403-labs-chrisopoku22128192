@@ -1,0 +1,12 @@
+Conversation conv-d1568f1c: 80 guests, budget GHS 20,000
+
+  orchestrator -> venue_agent [request] {"task": "propose a venue", "guests": 80, "total_budget_ghs": 20000}
+  venue_agent -> orchestrator [propose] {"venue": "Alliance Events Centre", "cost_ghs": 9000, "reason": "Offers ample capacity, kitchen access for flexible catering, and minimal restrictions
+  orchestrator -> venue_agent [accept] {"venue": "Alliance Events Centre"}
+  venue_agent -> catering_agent [inform] {"handoff": "venue decided", "venue": "Alliance Events Centre", "capacity": 90, "constraints": ["external caterers allowed with kitchen access", "no o
+  orchestrator -> catering_agent [request] {"task": "propose a menu using the venue handoff", "guests": 80}
+  catering_agent -> orchestrator [propose] {"caterer": "Campus Bites", "package": "premium", "total_ghs": 8000, "reason": "Provides the most variety and dietary flexibility while staying within
+  orchestrator -> catering_agent [accept] {"caterer": "Campus Bites", "package": "premium"}
+
+Plan: Alliance Events Centre (GHS 9,000) + Campus Bites premium (GHS 8,000)
+Total GHS 17,000 of GHS 20,000 budget: within budget
