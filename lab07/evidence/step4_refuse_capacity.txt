@@ -1,0 +1,7 @@
+Conversation conv-70b5e49f: 250 guests, budget GHS 20,000
+
+  orchestrator -> venue_agent [request] {"task": "propose a venue", "guests": 250, "total_budget_ghs": 20000.0}
+  venue_agent -> orchestrator [refuse] {"reason": "No venue that allows outside caterers seats 250 guests.", "cause": "capacity"}
+  orchestrator -> user [failure] {"reason": "Headcount is larger than any usable venue. More money cannot fix this; a person must cut the guest list or split the event."}
+
+No plan: see the failure message above.

@@ -1,0 +1,15 @@
+Conversation conv-46292f56: 80 guests, budget GHS 7,000
+
+  orchestrator -> venue_agent [request] {"task": "propose a venue", "guests": 80, "total_budget_ghs": 7000.0}
+  venue_agent -> orchestrator [refuse] {"reason": "No venue seats 80 guests and leaves enough for catering within GHS 7,000 (catering needs at least GHS 6,000).", "cause": "budget"}
+  orchestrator re-plans: budget raised 10% from GHS 7,000 to GHS 7,700 after a refuse
+  orchestrator -> venue_agent [request] {"task": "propose a venue", "guests": 80, "total_budget_ghs": 7700, "relaxed": "budget raised 10% from GHS 7,000 to GHS 7,700 after a refuse"}
+  venue_agent -> orchestrator [propose] {"venue": "Department Seminar Room + Courtyard", "cost_ghs": 1500, "reason": "It meets capacity and leaves sufficient budget for quality catering desp
+  orchestrator -> venue_agent [accept] {"venue": "Department Seminar Room + Courtyard"}
+  venue_agent -> catering_agent [inform] {"handoff": "venue decided", "venue": "Department Seminar Room + Courtyard", "capacity": 85, "constraints": ["no open flames indoors", "must end by 9:
+  orchestrator -> catering_agent [request] {"task": "propose a menu using the venue handoff", "guests": 80}
+  catering_agent -> orchestrator [propose] {"caterer": "Campus Bites", "package": "standard", "total_ghs": 6000, "reason": "Fits the 85\u2011person capacity, stays within the 6200\u202fGH\u20b5
+  orchestrator -> catering_agent [accept] {"caterer": "Campus Bites", "package": "standard"}
+
+Plan: Department Seminar Room + Courtyard (GHS 1,500) + Campus Bites standard (GHS 6,000)
+Total GHS 7,500 of GHS 7,700 budget (relaxed from GHS 7,000): within budget
