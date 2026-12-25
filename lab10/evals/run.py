@@ -16,6 +16,7 @@ LAB = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(LAB))
 
 import litellm
+litellm.drop_params = True  # Gemini 3.5 rejects the temperature setting
 from litellm import completion, RateLimitError
 from agent.faq_agent import run, MODEL
 
