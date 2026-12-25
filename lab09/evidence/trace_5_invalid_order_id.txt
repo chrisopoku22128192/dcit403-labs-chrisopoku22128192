@@ -1,0 +1,4 @@
+=== Case 5: invalid order id | order KM9999, reason 'damaged' | today 2026-11-22 ===
+find_order: KM9999 not found (permanent: no retry)
+OUTCOME: not_found
+REPLY TO CUSTOMER: We could not find order KM9999. Please check the ID on your receipt and try again.

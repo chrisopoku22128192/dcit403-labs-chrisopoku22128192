@@ -1,0 +1,4 @@
+=== Idempotency check: the same refund sent twice ===
+first call:  {'ok': True, 'txn': 'TXN-KM1008'}
+second call: {'ok': True, 'txn': 'TXN-KM1008', 'note': 'already paid: no second payment'}
+ledger entries for KM1008: 1

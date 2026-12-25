@@ -1,0 +1,13 @@
+=== Case 4: payment fails | order KM1003, reason 'changed mind' | today 2026-11-22 ===
+find_order: KM1003 Adinkra print shirt, ordered 2026-11-11
+check_policy: 11 days old, not refunded: allowed
+compute_amount: GHS 220.00 (item only, reason: changed mind)
+payment: attempt 1: {'ok': False, 'error': 'timeout'}
+payment: transient failure, waiting 1s
+payment: attempt 2: {'ok': False, 'error': 'timeout'}
+payment: transient failure, waiting 2s
+payment: attempt 3: {'ok': False, 'error': 'timeout'}
+payment: 3 attempts failed: plan exhausted, switching to the manual fallback
+manual_fallback: recorded MR-KM1003 in evidence/manual_refunds.csv
+OUTCOME: manual
+REPLY TO CUSTOMER: Our mobile money service is not responding, so your GHS 220.00 refund for order KM1003 will be processed manually within 2 working days (ref MR-KM1003).

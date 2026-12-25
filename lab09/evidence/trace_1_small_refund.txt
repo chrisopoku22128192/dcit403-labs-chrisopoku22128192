@@ -1,0 +1,7 @@
+=== Case 1: small refund | order KM1001, reason 'damaged' | today 2026-11-22 ===
+find_order: KM1001 Kente stole (small), ordered 2026-11-18
+check_policy: 4 days old, not refunded: allowed
+compute_amount: GHS 205.00 (item + delivery, shop's fault: damaged)
+payment: attempt 1: {'ok': True, 'txn': 'TXN-KM1001'}
+OUTCOME: paid
+REPLY TO CUSTOMER: Your refund of GHS 205.00 for order KM1001 has been sent to your mobile money wallet (ref TXN-KM1001).

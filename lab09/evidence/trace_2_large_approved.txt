@@ -1,0 +1,12 @@
+=== Case 2: large approved | order KM1042, reason 'damaged' | today 2026-11-22 ===
+find_order: KM1042 Kente cloth (6 yards), ordered 2026-11-17
+check_policy: 5 days old, not refunded: allowed
+compute_amount: GHS 1020.00 (item + delivery, shop's fault: damaged)
+approval: GHS 1020.00 is above GHS 300; pausing for a manager
+PAUSED, waiting for a manager: {'order_id': 'KM1042', 'amount': 1020.0, 'reason': 'damaged', 'question': 'Approve this refund? (approve/reject)'}
+(manager answers 'approve')
+approval: GHS 1020.00 is above GHS 300; pausing for a manager
+approval: manager decided 'approve'
+payment: attempt 1: {'ok': True, 'txn': 'TXN-KM1042'}
+OUTCOME: paid
+REPLY TO CUSTOMER: Your refund of GHS 1020.00 for order KM1042 has been sent to your mobile money wallet (ref TXN-KM1042).
