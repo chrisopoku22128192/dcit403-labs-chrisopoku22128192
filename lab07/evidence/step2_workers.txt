@@ -1,0 +1,39 @@
+Venue Agent: {
+ "performative": "propose",
+ "venue": {
+  "id": "V5",
+  "name": "Department Seminar Room + Courtyard",
+  "location": "CS Department",
+  "capacity": 85,
+  "cost_ghs": 1500,
+  "constraints": [
+   "no open flames indoors",
+   "must end by 9:00pm",
+   "no sound system provided"
+  ],
+  "has_kitchen": false,
+  "parking": 15
+ },
+ "reason": "Cheapest option with sufficient capacity, maximizing catering budget despite a 9\u202fpm end time."
+}
+
+Catering Agent: {
+ "performative": "propose",
+ "catering": {
+  "caterer_id": "C3",
+  "caterer": "Campus Bites",
+  "package": "premium",
+  "menu": [
+   "jollof rice",
+   "waakye",
+   "chicken",
+   "plantain",
+   "soft drinks"
+  ],
+  "total_ghs": 8000,
+  "dietary": [
+   "vegetarian on request"
+  ]
+ },
+ "reason": "Offers the most variety and includes vegetarian options while staying well within the budget."
+}
