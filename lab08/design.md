@@ -106,3 +106,15 @@ sequenceDiagram
     end
   end
 ```
+
+## Generated diagram vs design (Step 3)
+Generated from the message log: evidence/generated_order001.md and evidence/generated_order003.md.
+
+| # | Difference | Which was right? |
+|---|---|---|
+| 1 | **Message order.** Design (a) shows the customer confirmed *before* Dispatch is asked for a rider. The log shows the Kitchen's rider request first. The Kitchen sends both messages at once, and the bus delivers them in the order sent. | The design assumed an order the code does not enforce. The two messages are independent, so the design should show them in a **par** block. |
+| 2 | **Rider booked too early.** In both design and code, a rider is requested as soon as cooking starts, but the food is ready in 30 min (order-001) or 50 min (order-003). Kofi would wait half an hour. | Both wrong. Dispatch should be requested when the kitchen marks the order ready, or a few minutes before. |
+| 3 | **Customer confirmed, then let down.** In order-003 the customer is told "confirmed, 50 min", and only afterwards that no rider is free. Stock is already reserved and the food is cooking. | Both wrong. The design (b) has the same flaw. Rider availability should be checked before promising delivery, or the confirmation should say "delivery to be confirmed". |
+| 4 | **"Mark order ready" is missing in code.** The overview shows kitchen staff signalling "ready" to the Kitchen Agent; the code never models it. | Design right; code incomplete. This is also why difference 2 happened: without a ready event, nothing can trigger the rider request at the right time. |
+| 5 | **Riders.** Design (b) shows one "Riders" lifeline; the log shows each rider separately (rider_kofi, rider_yaw, rider_abena). | Both fine. The design abstracts the pool; the log shows the loop's three real attempts. |
+| 6 | **Model estimates.** The model said 30 min for 2 jollof (15 min a portion) and 50 min for 1 banku and tilapia (25 min a portion, 1 order cooking). The code's fallback would have said 30. | The range check (5–90) let 50 through. A tighter check against base time + queue would catch over-estimates. |
